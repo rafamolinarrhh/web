@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pedir recarga · Rafa Molina RRHH</title>
+<title>Comprar créditos TimeLaboris · Rafa Molina RRHH</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Solicita tu recarga de créditos Time Laboris. Te confirmo la recarga y te envío la factura por correo.">
+<meta name="description" content="Compra online tus créditos TimeLaboris: 3 € + IVA por crédito, mínimo 10. Pago seguro con tarjeta, Apple Pay, Google Pay o Bizum, y factura por correo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@500&display=swap">
@@ -248,6 +248,23 @@ header.hide{transform:translateY(-110%)}
 .rc-alt{font-size:.85rem;color:var(--muted);margin-top:10px;font-family:var(--display)}
 .rc-alt a{color:var(--muted)}
 @media (max-width:860px){.rc-grid{grid-template-columns:1fr;gap:24px}.rc{padding-block:28px 48px}.rc-frame iframe{height:1650px}}
+.buy{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:16px;padding:24px;margin-bottom:32px;box-shadow:0 24px 50px -34px rgba(27,42,64,.45)}
+.buy h2{font-size:1.5rem;margin-bottom:4px}
+.buy-price{color:var(--muted);font-family:var(--display);font-size:.95rem;margin:0 0 18px}
+.buy-qty{display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:var(--display);font-weight:700}
+.buy-step{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.buy-step button{width:44px;height:44px;border:0;background:var(--paper);color:var(--ink);font-size:1.3rem;cursor:pointer}
+.buy-step input{width:88px;height:44px;border:0;border-inline:1px solid var(--line);text-align:center;font:700 1.1rem var(--mono);background:var(--card);color:var(--ink)}
+.buy-sum{margin:20px 0 0;border-top:1px solid var(--line)}
+.buy-sum div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+.buy-sum dt{color:var(--muted)}
+.buy-sum dd{margin:0;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.buy-total dt,.buy-total dd{color:var(--ink);font-weight:700;font-size:1.15rem}
+.buy-warn{color:var(--orange);font-family:var(--display);font-size:.9rem;margin:10px 0 0}
+.buy-go{display:block;text-align:center;margin-top:20px}
+.buy-go[aria-disabled="true"]{opacity:.5;pointer-events:none}
+.buy-note{font-size:.85rem;color:var(--muted);margin:12px 0 0}
+.rc-alt-t{font-size:1.15rem;margin:0 0 6px}
 </style>
 </head>
 <body>
@@ -270,13 +287,13 @@ header.hide{transform:translateY(-110%)}
 <main class="rc">
   <div class="wrap rc-grid">
     <aside class="rc-side">
-      <p class="eyebrow">Clientes Time Laboris</p>
-      <h1>Pide tu recarga de créditos</h1>
-      <p>Rellena el formulario y me encargo del resto.</p>
+      <p class="eyebrow">Clientes TimeLaboris</p>
+      <h1>Compra tus créditos TimeLaboris</h1>
+      <p>Paga online con tarjeta, Apple Pay, Google Pay o Bizum y te cargo los créditos en la cuenta de tu empresa.</p>
       <ol>
-        <li>Indica tu empresa, el CIF y los créditos que necesitas.</li>
-        <li>Te llega un acuse de recibo al correo que pongas.</li>
-        <li>Cargo los créditos en tu cuenta y te envío la factura.</li>
+        <li>Elige cuántos créditos necesitas (mínimo 10).</li>
+        <li>Paga en la pasarela segura de Stripe indicando tu empresa y CIF.</li>
+        <li>Cargo los créditos en tu cuenta y te envío la factura por correo.</li>
       </ol>
       <div class="rc-help">
         ¿Dudas con los créditos o con la aplicación?<br>
@@ -284,6 +301,27 @@ header.hide{transform:translateY(-110%)}
       </div>
     </aside>
     <div>
+      <section class="buy" aria-labelledby="buy-t">
+        <h2 id="buy-t">Calcula tu recarga</h2>
+        <p class="buy-price">3 € + IVA por crédito · mínimo 10 créditos</p>
+        <label class="buy-qty" for="qty">Créditos
+          <span class="buy-step">
+            <button type="button" id="minus" aria-label="Quitar 10 créditos">−</button>
+            <input id="qty" type="number" inputmode="numeric" min="10" max="1000" step="1" value="10">
+            <button type="button" id="plus" aria-label="Añadir 10 créditos">+</button>
+          </span>
+        </label>
+        <dl class="buy-sum">
+          <div><dt>Base imponible</dt><dd id="base">30,00 €</dd></div>
+          <div><dt>IVA (21 %)</dt><dd id="iva">6,30 €</dd></div>
+          <div class="buy-total"><dt>Total</dt><dd id="total">36,30 €</dd></div>
+        </dl>
+        <p class="buy-warn" id="warn" hidden>El mínimo por recarga es de 10 créditos.</p>
+        <a class="btn btn-primary buy-go" id="go" href="https://buy.stripe.com/4gMdR83Jeb4b7sL3sUbEA00" target="_blank" rel="noopener">Ir al pago seguro</a>
+        <p class="buy-note">En la pasarela vuelve a indicar el número de créditos. Pago procesado por Stripe; no guardo los datos de tu tarjeta.</p>
+      </section>
+      <h2 class="rc-alt-t">¿Prefieres pagar por recibo domiciliado?</h2>
+      <p class="rc-alt">Si tu empresa tiene firmada la orden de domiciliación SEPA, rellena el formulario y te cargo la recarga en el próximo recibo.</p>
       <div class="rc-frame">
         <iframe src="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=I-Eisd1pW0WqxEuF7Asw1Y0KTiF7SPxOpuvywG9zs4ZUNkpPNFdLRkpRWTBRNFpKNk9FV1VEMVU4MS4u&amp;embed=true" title="Formulario de solicitud de créditos Time Laboris" loading="lazy" allowfullscreen></iframe>
       </div>
@@ -298,9 +336,28 @@ header.hide{transform:translateY(-110%)}
     <details id="aviso-legal">
       <summary>Aviso legal y privacidad</summary>
       <p>Titular: Rafael Molina García, NIF 28812450M, con domicilio en C/ Profesor Manuel Clavero Arévalo, 8, esc. 5, 2.º B, 41019 Sevilla. Contacto: rafa@rafamolinarrhh.es.</p>
-      <p>Esta web no usa cookies propias. Los datos que envíes en el formulario de solicitud de créditos (gestionado con Microsoft Forms) se usan solo para tramitar la recarga y emitir la factura. Si me escribes o me llamas, usaré tus datos solo para responderte y, si llegamos a trabajar juntos, para gestionar el servicio. Puedes ejercer tus derechos de acceso, rectificación y supresión escribiendo a rafa@rafamolinarrhh.es. Time Laboris, Netcontrata, Gesta, eHogar, DelegaRed y eNotifica son marcas de sus respectivos titulares.</p>
+      <p>Esta web no usa cookies propias. Los pagos online se procesan en la pasarela de Stripe, que aplica su propia política de privacidad; yo no recibo ni guardo los datos de tu tarjeta. Los datos que indiques al pagar o en el formulario de solicitud de créditos (gestionado con Microsoft Forms) se usan solo para tramitar la recarga y emitir la factura. Si me escribes o me llamas, usaré tus datos solo para responderte y, si llegamos a trabajar juntos, para gestionar el servicio. Puedes ejercer tus derechos de acceso, rectificación y supresión escribiendo a rafa@rafamolinarrhh.es. Time Laboris, Netcontrata, Gesta, eHogar, DelegaRed y eNotifica son marcas de sus respectivos titulares.</p>
     </details>
   </div>
+</footer>
+<script>
+(function(){
+  var q=document.getElementById('qty'),w=document.getElementById('warn'),go=document.getElementById('go');
+  var f=function(n){return n.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' €'};
+  function upd(){
+    var n=Math.floor(Number(q.value)||0);
+    var ok=n>=10&&n<=1000;
+    w.hidden=ok;go.setAttribute('aria-disabled',ok?'false':'true');
+    var b=Math.max(n,0)*3,i=Math.round(b*21)/100;
+    document.getElementById('base').textContent=f(b);
+    document.getElementById('iva').textContent=f(i);
+    document.getElementById('total').textContent=f(b+i);
+  }
+  document.getElementById('minus').onclick=function(){q.value=Math.max(10,(Number(q.value)||10)-10);upd()};
+  document.getElementById('plus').onclick=function(){q.value=Math.min(1000,(Number(q.value)||0)+10);upd()};
+  q.addEventListener('input',upd);upd();
+})();
+</script>
 </footer>
 </body>
 </html>
