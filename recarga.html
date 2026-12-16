@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Comprar créditos TimeLaboris · Rafa Molina RRHH</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Compra online tus créditos TimeLaboris: 3 € + IVA por crédito, mínimo 10. Pago seguro con tarjeta, Apple Pay, Google Pay o Bizum, y factura por correo.">
+<meta name="description" content="Compra online tus créditos TimeLaboris: 3 € + IVA por crédito, mínimo 15. Pago seguro con tarjeta, Apple Pay, Google Pay o Bizum, y factura por correo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@500&display=swap">
@@ -291,7 +291,7 @@ header.hide{transform:translateY(-110%)}
       <h1>Compra tus créditos TimeLaboris</h1>
       <p>Paga online con tarjeta, Apple Pay, Google Pay o Bizum y te cargo los créditos en la cuenta de tu empresa.</p>
       <ol>
-        <li>Elige cuántos créditos necesitas (mínimo 10).</li>
+        <li>Elige cuántos créditos necesitas (mínimo 15).</li>
         <li>Paga en la pasarela segura de Stripe indicando tu empresa y CIF.</li>
         <li>Cargo los créditos en tu cuenta y te envío la factura por correo.</li>
       </ol>
@@ -303,20 +303,20 @@ header.hide{transform:translateY(-110%)}
     <div>
       <section class="buy" aria-labelledby="buy-t">
         <h2 id="buy-t">Calcula tu recarga</h2>
-        <p class="buy-price">3 € + IVA por crédito · mínimo 10 créditos</p>
+        <p class="buy-price">3 € + IVA por crédito · mínimo 15 créditos</p>
         <label class="buy-qty" for="qty">Créditos
           <span class="buy-step">
-            <button type="button" id="minus" aria-label="Quitar 10 créditos">−</button>
-            <input id="qty" type="number" inputmode="numeric" min="10" max="1000" step="1" value="10">
-            <button type="button" id="plus" aria-label="Añadir 10 créditos">+</button>
+            <button type="button" id="minus" aria-label="Quitar 5 créditos">−</button>
+            <input id="qty" type="number" inputmode="numeric" min="15" max="1000" step="1" value="15">
+            <button type="button" id="plus" aria-label="Añadir 5 créditos">+</button>
           </span>
         </label>
         <dl class="buy-sum">
-          <div><dt>Base imponible</dt><dd id="base">30,00 €</dd></div>
-          <div><dt>IVA (21 %)</dt><dd id="iva">6,30 €</dd></div>
-          <div class="buy-total"><dt>Total</dt><dd id="total">36,30 €</dd></div>
+          <div><dt>Base imponible</dt><dd id="base">45,00 €</dd></div>
+          <div><dt>IVA (21 %)</dt><dd id="iva">9,45 €</dd></div>
+          <div class="buy-total"><dt>Total</dt><dd id="total">54,45 €</dd></div>
         </dl>
-        <p class="buy-warn" id="warn" hidden>El mínimo por recarga es de 10 créditos.</p>
+        <p class="buy-warn" id="warn" hidden>El mínimo por recarga es de 15 créditos.</p>
         <a class="btn btn-primary buy-go" id="go" href="https://buy.stripe.com/4gMdR83Jeb4b7sL3sUbEA00" target="_blank" rel="noopener">Ir al pago seguro</a>
         <p class="buy-note">En la pasarela vuelve a indicar el número de créditos. Pago procesado por Stripe; no guardo los datos de tu tarjeta.</p>
       </section>
@@ -346,15 +346,15 @@ header.hide{transform:translateY(-110%)}
   var f=function(n){return n.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' €'};
   function upd(){
     var n=Math.floor(Number(q.value)||0);
-    var ok=n>=10&&n<=1000;
+    var ok=n>=15&&n<=1000;
     w.hidden=ok;go.setAttribute('aria-disabled',ok?'false':'true');
     var b=Math.max(n,0)*3,i=Math.round(b*21)/100;
     document.getElementById('base').textContent=f(b);
     document.getElementById('iva').textContent=f(i);
     document.getElementById('total').textContent=f(b+i);
   }
-  document.getElementById('minus').onclick=function(){q.value=Math.max(10,(Number(q.value)||10)-10);upd()};
-  document.getElementById('plus').onclick=function(){q.value=Math.min(1000,(Number(q.value)||0)+10);upd()};
+  document.getElementById('minus').onclick=function(){q.value=Math.max(15,(Number(q.value)||15)-5);upd()};
+  document.getElementById('plus').onclick=function(){q.value=Math.min(1000,(Number(q.value)||0)+5);upd()};
   q.addEventListener('input',upd);upd();
 })();
 </script>
