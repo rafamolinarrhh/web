@@ -265,6 +265,23 @@ header.hide{transform:translateY(-110%)}
 .buy-go[aria-disabled="true"]{opacity:.5;pointer-events:none}
 .buy-note{font-size:.85rem;color:var(--muted);margin:12px 0 0}
 .rc-alt-t{font-size:1.15rem;margin:0 0 6px}
+
+/* menú móvil */
+.mnav{display:none}
+@media (max-width:760px){
+.mnav{display:block}
+.mnav summary{list-style:none;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;color:var(--ink);background:var(--card)}
+.mnav summary::-webkit-details-marker{display:none}
+.mnav summary svg{width:22px;height:22px}
+.mnav[open] .i-open,.mnav:not([open]) .i-close{display:none}
+.mnav-panel{position:absolute;left:0;right:0;top:100%;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 18px 30px -20px rgba(20,40,80,.35);padding:4px 16px 14px;display:flex;flex-direction:column}
+.mnav-panel a{padding:14px 4px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-family:var(--display);font-weight:600;font-size:1.05rem}
+.mnav-panel a:last-child{border-bottom:none}
+.mnav-panel a.hl{color:var(--blue)}
+.bar{gap:10px}
+.bar .btn{white-space:nowrap}
+}
+@media (max-width:400px){.bar .btn-primary{padding:8px 12px;font-size:.85rem}}
 </style>
 </head>
 <body>
@@ -283,6 +300,12 @@ header.hide{transform:translateY(-110%)}
       <a href="demo-timelaboris.html">Demo TimeLaboris</a>
     </nav>
     <a class="btn btn-primary" href="https://bookings.cloud.microsoft/book/RafaMolinaRRHH2@rafamolinarrhh.es/" target="_blank" rel="noopener">Agenda una cita</a>
+    <details class="mnav"><summary aria-label="Abrir menú"><svg class="i-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg><svg class="i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></summary><div class="mnav-panel"><a href="index.html#soluciones">Soluciones</a>
+      <a href="index.html#como-trabajo">Cómo trabajo</a>
+      <a href="index.html#sobre-mi">Sobre mí</a>
+      <a href="index.html#clientes">Clientes</a>
+      <a href="certificados.html">Certificados</a>
+      <a class="hl" href="demo-timelaboris.html">Demo TimeLaboris</a></div></details>
   </div>
 </header>
 
@@ -361,5 +384,6 @@ header.hide{transform:translateY(-110%)}
 })();
 </script>
 </footer>
+<script>document.querySelectorAll('.mnav-panel a').forEach(function(a){a.addEventListener('click',function(){var d=a.closest('details');if(d)d.open=false})});</script>
 </body>
 </html>
